@@ -47,5 +47,15 @@ public abstract class Equipamento {
         }
     }
 
+    public void cadastrarEquipamento(int codigo, String descricao, double valorDiaria){
+        Equipamento equipamento = new Equipamento (codigo, descricao, valorDiaria) {
+            @Override
+            public double valorAluguel(int dias) {
+                return 0;
+            }
+
+        };
+    }
+
     public abstract double valorAluguel(int dias);
 }
