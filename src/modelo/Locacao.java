@@ -14,6 +14,18 @@ public class Locacao {
     private LocalDate dataDevolucao;
 
     public Locacao(Cliente c, int dias, int codigo, LocalDate dataInicio){
+        if (c == null) {
+            throw new IllegalArgumentException("A locação deve estar associada a um cliente.");
+        }
+        if (dias <= 0) {
+            throw new IllegalArgumentException("A quantidade de dias deve ser maior que zero.");
+        }
+        if (codigo <= 0) {
+            throw new IllegalArgumentException("O código da locação deve ser maior que zero.");
+        }
+        if (dataInicio == null) {
+            throw new IllegalArgumentException("A data de início não pode ser nula.");
+        }
         this.cliente = c;
         this.dias = dias;
         this.dataInicio = dataInicio;
@@ -61,6 +73,9 @@ public class Locacao {
     }
 
     public void adicionarEquipamento(Equipamento e){
+        if (e == null) {
+            throw new IllegalArgumentException("O equipamento não pode ser nulo.");
+        }
         if(this.getFinalizado() == true){
             throw new IllegalStateException("Locação já finalizada");
         }
@@ -108,6 +123,13 @@ public class Locacao {
         }
         if(dataDevolucao.isBefore(this.dataInicio) == true){
             throw new IllegalArgumentException("Data anterior a data de inicio");
+        }
+        for (Equipamento equipamento : listaAlugados) {
+            if (equipamento.estaDisponivel()) {
+                throw new IllegalStateException(
+                    "O equipamento " + equipamento.getCodigo() + " já está disponível."
+                );
+            }
         }
         for(Equipamento equipamentosAlugados : listaAlugados){
             equipamentosAlugados.devolver();

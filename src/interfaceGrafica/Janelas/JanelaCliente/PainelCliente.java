@@ -1,13 +1,9 @@
 package interfaceGrafica.Janelas.JanelaCliente;
 
-import interfaceGrafica.Janelas.JanelaCliente.CadastrarCliente;
-
-import modelo.Cliente;
-
 import javax.swing.JPanel;
 import javax.swing.JButton;
-import javax.swing.JLabel;
-import javax.swing.JTextField;
+
+import servico.CadastroClientes;
 
 /*
     A Janela de Clientes precisa de:
@@ -16,20 +12,14 @@ import javax.swing.JTextField;
 */
 
 public class PainelCliente extends JPanel {
+    private final CadastroClientes cadastroClientes;
     // botaoCadastrarCliente -> Recebe Nome, Telefone, Email e gera um ID único para o cliente
     // botaoVisualizarClientes -> Gera uma lista de clientes cadastrados, com ID, Nome, Telefone e Email
     JButton botaoCadastrarCliente = new JButton("Cadastrar Cliente");
     JButton botaoVisualizarClientes = new JButton("Visualizar Clientes");
 
-    JTextField campoNome = new JTextField();
-    JTextField campoTelefone = new JTextField();
-    JTextField campoEmail = new JTextField();
-
-    JLabel rotuloNome = new JLabel("Nome:");
-    JLabel rotuloTelefone = new JLabel("Telefone:");
-    JLabel rotuloEmail = new JLabel("Email:");
-
-    public PainelCliente() {
+    public PainelCliente(CadastroClientes cadastroClientes) {
+        this.cadastroClientes = cadastroClientes;
         this.setLayout(null);
         botaoCadastrarCliente.setBounds(100, 100, 200, 50);
         botaoVisualizarClientes.setBounds(100, 200, 200, 50);
@@ -37,7 +27,7 @@ public class PainelCliente extends JPanel {
         this.add(botaoVisualizarClientes);
 
         botaoCadastrarCliente.addActionListener(e -> {
-            CadastrarCliente cadastrarCliente = new CadastrarCliente();
+            CadastrarCliente cadastrarCliente = new CadastrarCliente(this.cadastroClientes);
             cadastrarCliente.setBounds(0, 0, this.getWidth(), this.getHeight());
             this.removeAll();
             this.add(cadastrarCliente);
@@ -46,7 +36,12 @@ public class PainelCliente extends JPanel {
         });
 
         botaoVisualizarClientes.addActionListener(e -> {
-            // Lógica para visualizar clientes
+            VisualizarCliente visualizarCliente = new VisualizarCliente(this.cadastroClientes);
+            visualizarCliente.setBounds(0, 0, this.getWidth(), this.getHeight());
+            this.removeAll();
+            this.add(visualizarCliente);
+            this.revalidate();
+            this.repaint();
         });
 
     }

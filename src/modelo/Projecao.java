@@ -6,7 +6,22 @@ public class Projecao extends Equipamento{
 
     public Projecao(int codigo, String descricao, double valorDiaria, String resolucao, int luminosidade){
         super(codigo, descricao, valorDiaria);
-        this.resolucao = resolucao;
+        if (resolucao == null || resolucao.trim().isEmpty()) {
+            throw new IllegalArgumentException("Informe a resolução.");
+        }
+        if (luminosidade <= 0) {
+            throw new IllegalArgumentException("A luminosidade deve ser maior que zero.");
+        }
+        String resolucaoInformada = resolucao.trim();
+        if ("HD".equalsIgnoreCase(resolucaoInformada)) {
+            this.resolucao = "HD";
+        } else if ("Full HD".equalsIgnoreCase(resolucaoInformada)) {
+            this.resolucao = "Full HD";
+        } else if ("4K".equalsIgnoreCase(resolucaoInformada)) {
+            this.resolucao = "4K";
+        } else {
+            throw new IllegalArgumentException("Resolução inválida.");
+        }
         this.luminosidade = luminosidade;
     }
 
@@ -16,6 +31,16 @@ public class Projecao extends Equipamento{
 
     public int getLuminosidade(){
         return this.luminosidade;
+    }
+
+    @Override
+    public String getClassificacao() {
+        return "Projeção";
+    }
+
+    @Override
+    public String getDetalhesEspecificos() {
+        return "Resolução: " + resolucao + "; luminosidade: " + luminosidade + " lúmens";
     }
 
     @Override 
