@@ -28,7 +28,14 @@ public class VisualizarCadastrados extends JPanel {
             NumberFormat.getCurrencyInstance(Locale.forLanguageTag("pt-BR"));
 
         DefaultTableModel modeloTabela = new DefaultTableModel(
-            new Object[] {"Código", "Descrição", "Preço diária", "Disponível", "Classificação"},
+            new Object[] {
+                "Código",
+                "Descrição",
+                "Preço diária",
+                "Disponível",
+                "Classificação",
+                "Características específicas"
+            },
             0
         ) {
             @Override
@@ -43,7 +50,8 @@ public class VisualizarCadastrados extends JPanel {
                 equipamento.getDescricao(),
                 formatoMoeda.format(equipamento.getValorDiaria()),
                 equipamento.estaDisponivel() ? "Sim" : "Não",
-                equipamento.getClassificacao()
+                equipamento.getClassificacao(),
+                equipamento.getDetalhesEspecificos()
             });
         }
 

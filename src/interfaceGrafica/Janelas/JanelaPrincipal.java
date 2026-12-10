@@ -2,8 +2,10 @@ package interfaceGrafica.Janelas;
 
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
+import java.time.LocalDate;
 import java.util.ArrayDeque;
 import java.util.Deque;
+import java.util.List;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -13,6 +15,7 @@ import javax.swing.JPanel;
 import interfaceGrafica.Janelas.JanelaCliente.PainelCliente;
 import interfaceGrafica.Janelas.JanelaEquipamentos.PainelEquipamentos;
 import interfaceGrafica.Janelas.JanelaLocacao.PainelLocacao;
+import modelo.Cliente;
 import servico.CadastroClientes;
 import servico.CadastroEquipamentos;
 import servico.CadastroLocacoes;
@@ -50,6 +53,8 @@ public class JanelaPrincipal extends JFrame {
     private JPanel painelAtual;
 
     public JanelaPrincipal() {
+        carregarDadosDemonstracao();
+
         this.setTitle("Sistema de Locação de Equipamentos");
         this.setSize(1000, 800);
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -92,6 +97,70 @@ public class JanelaPrincipal extends JFrame {
 
         this.setLocationRelativeTo(null);
         this.setVisible(true);
+    }
+
+
+    private void carregarDadosDemonstracao() {
+        // Evita duplicar os registros caso o método seja chamado novamente.
+        if (!cadastroClientes.listarClientes().isEmpty()
+            || !cadastroEquipamentos.listarEquipamentos().isEmpty()
+            || !cadastroLocacoes.listarLocacoes().isEmpty()) {
+            return;
+        }
+
+        // Clientes de demonstração.
+        cadastroClientes.cadastrarCliente(
+            new Cliente(1001, "Ana Souza", "(34) 99999-1001", "ana.souza@email.com")
+        );
+        cadastroClientes.cadastrarCliente(
+            new Cliente(1002, "Bruno Lima", "(34) 99999-1002", "bruno.lima@email.com")
+        );
+        cadastroClientes.cadastrarCliente(
+            new Cliente(1003, "Carla Mendes", "(34) 99999-1003", "carla.mendes@email.com")
+        );
+
+        // Equipamentos: pelo menos um de cada categoria e um equipamento extra disponível.
+        cadastroEquipamentos.cadastrarSom(
+            2001, "Sistema de som profissional", 180.00, 1200, 8
+        );
+        cadastroEquipamentos.cadastrarIluminacao(
+            2002, "Kit de iluminação LED", 120.00, "LED", 600
+        );
+        cadastroEquipamentos.cadastrarProjecao(
+            2003, "Projetor Full HD", 250.00, "Full HD", 3500
+        );
+        cadastroEquipamentos.cadastrarSom(
+            2004, "Caixa amplificada portátil", 90.00, 300, 4
+        );
+
+        // Histórico finalizado: início há seis dias, contrato de três dias e devolução hoje.
+        // Isso gera três dias de atraso e permite demonstrar o cálculo da multa.
+        modelo.Locacao locacaoFinalizada = cadastroLocacoes.cadastrarLocacao(
+            1001,
+            3,
+            List.of(2001),
+            LocalDate.now().minusDays(6)
+        );
+        cadastroLocacoes.devolverLocacoes(
+            List.of(locacaoFinalizada.getCodigo()),
+            LocalDate.now()
+        );
+
+        // Locação ativa com dois equipamentos, para demonstrar uma locação múltipla.
+        cadastroLocacoes.cadastrarLocacao(
+            1002,
+            5,
+            List.of(2001, 2002),
+            LocalDate.now().minusDays(1)
+        );
+
+        // Segunda locação ativa, com equipamento de projeção.
+        cadastroLocacoes.cadastrarLocacao(
+            1003,
+            2,
+            List.of(2003),
+            LocalDate.now()
+        );
     }
 
     private void navegarPara(JPanel novoPainel) {

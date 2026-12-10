@@ -26,8 +26,22 @@ public class CadastroLocacoes {
     }
 
     public Locacao cadastrarLocacao(int identificacaoCliente, int dias, List<Integer> codigosEquipamentos) {
+        return cadastrarLocacao(identificacaoCliente, dias, codigosEquipamentos, LocalDate.now());
+    }
+
+    // Sobrecarga que permite registrar uma data de início específica.
+    // A versão sem data continua usando a data atual.
+    public Locacao cadastrarLocacao(
+        int identificacaoCliente,
+        int dias,
+        List<Integer> codigosEquipamentos,
+        LocalDate dataInicio
+    ) {
         if (dias <= 0) {
             throw new IllegalArgumentException("A quantidade de dias deve ser maior que zero.");
+        }
+        if (dataInicio == null) {
+            throw new IllegalArgumentException("A data de início não pode ser nula.");
         }
         if (codigosEquipamentos == null || codigosEquipamentos.isEmpty()) {
             throw new IllegalArgumentException("A locação deve conter ao menos um equipamento.");
@@ -67,7 +81,7 @@ public class CadastroLocacoes {
         }
 
         int codigoLocacao = gerarCodigoLocacao();
-        Locacao locacao = new Locacao(cliente, dias, codigoLocacao, LocalDate.now());
+        Locacao locacao = new Locacao(cliente, dias, codigoLocacao, dataInicio);
         for (Equipamento equipamento : equipamentos) {
             locacao.adicionarEquipamento(equipamento);
         }
