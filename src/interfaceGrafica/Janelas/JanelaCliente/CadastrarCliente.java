@@ -1,13 +1,16 @@
 package interfaceGrafica.Janelas.JanelaCliente;
 
-import modelo.Cliente;
-
 import javax.swing.JPanel;
 import javax.swing.JButton;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 
+import modelo.Cliente;
+import servico.CadastroClientes;
+
 public class CadastrarCliente extends JPanel {
+    private final CadastroClientes cadastroClientes;
     private JTextField campoNome = new JTextField();
     private JTextField campoTelefone = new JTextField();
     private JTextField campoEmail = new JTextField();
@@ -16,8 +19,9 @@ public class CadastrarCliente extends JPanel {
     private JLabel rotuloEmail = new JLabel("Email:");
     private JButton botaoCadastrar = new JButton("Cadastrar");
 
-    public CadastrarCliente() {
-       this.setLayout(null);
+    public CadastrarCliente(CadastroClientes cadastroClientes) {
+        this.cadastroClientes = cadastroClientes;
+        this.setLayout(null);
         rotuloNome.setBounds(100, 50, 100, 30);
         campoNome.setBounds(200, 50, 200, 30);
         rotuloTelefone.setBounds(100, 100, 100, 30);
@@ -35,14 +39,24 @@ public class CadastrarCliente extends JPanel {
         this.add(botaoCadastrar);
 
         botaoCadastrar.addActionListener(e -> {
-            // Lógica para cadastrar cliente
-            String nome = campoNome.getText();
-            String telefone = campoTelefone.getText();
-            String email = campoEmail.getText();
-            int identificacao = (int) (Math.random() * 10000); // Gera um ID aleatório para o cliente
-            Cliente cliente = new Cliente(identificacao, nome, telefone, email);
-            // Aqui você pode adicionar o cliente a uma lista ou banco de dados
-            System.out.println("Cliente cadastrado: " + cliente.getNome() + ", ID: " + cliente.getIdentificacao());
+            String nome = campoNome.getText().trim();
+            String telefone = campoTelefone.getText().trim();
+            String email = campoEmail.getText().trim();
+            try {
+                Cliente cliente = cadastroClientes.cadastrarCliente(nome, telefone, email);
+                JOptionPane.showMessageDialog(
+                    this,
+                    "Cliente cadastrado: " + cliente.getNome()
+                        + ", ID: " + cliente.getIdentificacao()
+                );
+            } catch (IllegalArgumentException ex) {
+                JOptionPane.showMessageDialog(
+                    this,
+                    ex.getMessage(),
+                    "Não foi possível cadastrar o cliente",
+                    JOptionPane.ERROR_MESSAGE
+                );
+            }
         });
     }
 }

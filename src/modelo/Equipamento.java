@@ -7,8 +7,17 @@ public abstract class Equipamento {
     private boolean disponivel;
 
     public Equipamento(int codigo, String descricao, double valorDiaria){
+        if (codigo <= 0) {
+            throw new IllegalArgumentException("O código deve ser maior que zero.");
+        }
+        if (descricao == null || descricao.trim().isEmpty()) {
+            throw new IllegalArgumentException("A descrição não pode ficar vazia.");
+        }
+        if (!Double.isFinite(valorDiaria) || valorDiaria <= 0) {
+            throw new IllegalArgumentException("O valor da diária deve ser maior que zero.");
+        }
         this.codigo = codigo;
-        this.descricao = descricao;
+        this.descricao = descricao.trim();
         this.valorDiaria = valorDiaria;
         this.disponivel = true;
     }
@@ -28,6 +37,10 @@ public abstract class Equipamento {
     public boolean estaDisponivel(){
         return this.disponivel;
     }
+
+    public abstract String getClassificacao();
+
+    public abstract String getDetalhesEspecificos();
 
     public void alugar(){
         if (this.estaDisponivel()){

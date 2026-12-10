@@ -7,7 +7,7 @@ Sistema de Locação de Equipamentos para Eventos
     - Código de identifificação
     - Descrição
     - Valor da diária
-    - Potência em watts
+    > Potência em watts
     > Quantidade de canais de áudio
     ### II) Equipamentos de Iluminação
     - Código
@@ -17,7 +17,7 @@ Sistema de Locação de Equipamentos para Eventos
     >  1. LED
     >  2. Refletor
     >  3. Laser
-    - Potência em watts
+    > Potência em watts
     ### III) Equipamentos de projeção
     - Código de identificação
     - Descrição
