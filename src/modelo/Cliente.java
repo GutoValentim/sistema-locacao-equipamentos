@@ -29,8 +29,4 @@ public class Cliente {
         return this.email;
     }
 
-    public void cadastrarCliente(int identificacao, String nome, String telefone, String email) {
-        Cliente cliente = new Cliente(identificacao, nome, telefone, email);
-    }
-
 }
